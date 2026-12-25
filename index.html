@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pre-diagnóstico gratuito de preparación EUDR | AgroWatts</title>
+  <meta name="description" content="Pre-diagnóstico gratuito de preparación EUDR con datos abiertos para fincas y cooperativas de café en Chiapas y cacao en Tabasco.">
+  <style>
+    :root {
+      --green: #186030;
+      --green-deep: #0f3d22;
+      --green-mid: #1f6b38;
+      --leaf: #7ea82e;
+      --leaf-soft: #e7f0d4;
+      --gold: #d4a017;
+      --gold-deep: #8a6410;
+      --gold-soft: #f8efd2;
+      --ink: #1c2820;
+      --muted: #4d5c52;
+      --line: #e3e6dc;
+      --paper: #f7f4ec;
+      --card: #fffdf8;
+      --white: #ffffff;
+      --danger: #8d2f2f;
+      --shadow: 0 18px 40px rgba(24, 48, 30, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--green); }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .draft-bar {
+      background: var(--green-deep);
+      color: #f4efe2;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      text-align: center;
+      padding: 8px 14px;
+    }
+    header.site {
+      background: rgba(255, 253, 248, 0.94);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+    }
+    .logo { height: 42px; width: auto; }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 15px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      font: inherit;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 12px 20px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: #2a2108; }
+    .btn-gold:hover { background: #e0b12a; }
+    .btn-green { background: var(--green); color: white; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--green-deep);
+      border: 1.5px solid #c9d4c4;
+    }
+    .hero {
+      padding: 42px 0 28px;
+      background:
+        radial-gradient(900px 380px at 90% -10%, rgba(212, 160, 23, 0.22), transparent 60%),
+        radial-gradient(700px 340px at -10% 20%, rgba(126, 168, 46, 0.18), transparent 55%),
+        linear-gradient(180deg, #fbf8f1 0%, var(--paper) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--leaf-soft);
+      color: var(--green-deep);
+      border: 1px solid #d5e3b8;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 620; letter-spacing: -0.02em; line-height: 1.12; margin: 0; }
+    h1 { font-size: clamp(34px, 4.6vw, 56px); margin: 16px 0 14px; color: var(--green-deep); }
+    h2 { font-size: clamp(28px, 3.2vw, 40px); color: var(--green-deep); }
+    h3 { font-size: 22px; color: var(--green-deep); }
+    .lead { font-size: 19px; color: #2c3b32; max-width: 62ch; margin: 0 0 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 18px; }
+    .fine { color: var(--muted); font-size: 14.5px; margin: 0; }
+    .date-stack { display: grid; gap: 12px; }
+    .date-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+    }
+    .date-card .when {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 32px;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .date-card p { margin: 0; color: #314038; font-size: 15.5px; }
+    .date-card.gold { border-top: 4px solid var(--gold); }
+    .date-card.green { border-top: 4px solid var(--green); }
+    .cutoff {
+      background: var(--green-deep);
+      color: #f6f1e4;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .cutoff strong { color: #f0d27a; }
+    .cutoff p { margin: 0; font-size: 15px; }
+    section { padding: 56px 0; scroll-margin-top: 96px; }
+    .section-head { max-width: 720px; margin-bottom: 26px; }
+    .section-head p { color: var(--muted); margin: 10px 0 0; }
+    .kicker {
+      color: var(--gold-deep);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .step, .card, .agenda-item, .scope {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .step { padding: 20px; }
+    .num {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .step p, .card p { margin: 8px 0 0; color: #334239; }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .scope { padding: 22px; }
+    .scope.free { border-top: 4px solid var(--leaf); }
+    .scope.paid { border-top: 4px solid var(--gold); }
+    .scope ul, .plain { margin: 12px 0 0; padding-left: 18px; }
+    .scope li, .plain li { margin: 8px 0; }
+    .note {
+      margin-top: 16px;
+      background: var(--gold-soft);
+      border: 1px solid #ead9a4;
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #3d3418;
+    }
+    .agenda {
+      display: grid;
+      gap: 10px;
+    }
+    .agenda-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+      padding: 16px 18px;
+      align-items: start;
+    }
+    .time {
+      font-weight: 800;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+    }
+    .agenda-item p { margin: 4px 0 0; color: var(--muted); }
+    .privacy {
+      background: var(--green-deep);
+      color: #f4f0e6;
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .privacy h2 { color: #fffdf6; }
+    .privacy p { color: #e5eadf; }
+    .privacy-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(240, 210, 122, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .privacy-box strong { color: #f0d27a; }
+    .register {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 28px;
+      align-items: start;
+    }
+    form {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-weight: 700; font-size: 14.5px; margin: 12px 0 6px; }
+    .hint { font-weight: 500; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--ink);
+      background: #fbfaf6;
+      border: 1.5px solid #d7ddd4;
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid rgba(24, 96, 48, 0.18);
+      border-color: var(--green);
+    }
+    .file {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border: 1.5px dashed #c5d0bc;
+      background: #f8faf4;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .file-btn {
+      display: inline-flex;
+      margin: 0;
+      background: white;
+      border: 1.5px solid #c5d0bc;
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--green-deep);
+    }
+    #archivo-nombre { color: var(--muted); font-size: 15px; }
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 16px 0 8px;
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .check input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
+    .error {
+      display: none;
+      color: var(--danger);
+      background: #fdeeee;
+      border: 1px solid #f0c9c9;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 15px;
+    }
+    .error.show { display: block; }
+    .submit-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+    .confirm {
+      scroll-margin-top: 110px;
+      display: none;
+      background: #f4faf3;
+      border: 1.5px solid #cfe3c8;
+      border-radius: 22px;
+      padding: 22px;
+    }
+    .confirm.show { display: block; }
+    form.hide { display: none; }
+    .confirm h3 { margin-bottom: 8px; }
+    .summary { margin: 14px 0 0; padding: 0; list-style: none; }
+    .summary li {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e1eadc;
+      font-size: 15.5px;
+    }
+    .summary span { color: var(--muted); }
+    .draft-note {
+      margin-top: 14px;
+      font-size: 14.5px;
+      color: #3d4a40;
+      background: white;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    footer {
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer p { margin: 6px 0; }
+    .sr { position: absolute; left: -9999px; }
+    @media (max-width: 860px) {
+      .hero-grid, .steps, .scope-grid, .privacy, .register, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+      .logo { height: 36px; }
+      h1 { font-size: 34px; }
+      .lead { font-size: 17.5px; }
+      section { padding: 42px 0; }
+      .agenda-item { grid-template-columns: 1fr; gap: 4px; }
+      .summary li { grid-template-columns: 1fr; gap: 2px; }
+      .hero { padding-top: 28px; }
+      form { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="draft-bar">Vista previa de pre-registro · La fecha y hora del webinar se confirmarán pronto · El formulario todavía no envía datos</div>
+  <header class="site">
+    <div class="wrap nav">
+      <a href="#inicio" aria-label="AgroWatts">
+        <img class="logo" src="agrowatts-logo.jpg" alt="AgroWatts">
+      </a>
+      <nav class="nav-links" aria-label="Secciones">
+        <a href="#fechas">Fechas</a>
+        <a href="#incluye">Qué incluye</a>
+        <a href="#webinar">Webinar</a>
+        <a class="btn btn-gold" href="#registro">Registrarme</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Piloto · Café en Chiapas y cacao en Tabasco</div>
+          <h1>Pre-diagnóstico gratuito de preparación EUDR con datos abiertos</h1>
+          <p class="lead">Si tienes una finca o una cooperativa de café en Chiapas o de cacao en Tabasco, regístrate al webinar. Revisamos tus coordenadas o tu polígono y te armamos un primer reporte de cobertura forestal, con el corte del 31 de diciembre de 2020.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#registro">Quiero mi pre-diagnóstico</a>
+            <a class="btn btn-ghost" href="#webinar">Ver el temario</a>
+          </div>
+          <p class="fine">Esto no es una certificación. La Unión Europea no emite un certificado EUDR. La Declaración de Debida Diligencia la presenta en TRACES NT el operador o importador que mete el producto al mercado europeo. Nosotros te ayudamos a llegar con la evidencia ordenada.</p>
+        </div>
+        <aside class="date-stack" id="fechas" aria-label="Fechas clave">
+          <div class="date-card green">
+            <div class="when">30 dic 2026</div>
+            <p>Aplica para operadores medianos y grandes, operadores posteriores en la cadena, comerciantes, y micro o pequeñas empresas de madera.</p>
+          </div>
+          <div class="date-card gold">
+            <div class="when">30 jun 2027</div>
+            <p>Aplica para micro y pequeñas empresas en los demás productos, entre ellos café y cacao.</p>
+          </div>
+          <div class="cutoff">
+            <p><strong>Corte: 31 dic 2020.</strong> El producto no debe venir de tierra deforestada después de esa fecha. México está clasificado como país de riesgo estándar.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="incluye">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Cómo funciona</p>
+          <h2>Tres pasos, y te decimos claro qué es gratis</h2>
+          <p>La idea es que sepas cómo está tu parcela antes de pagar un diagnóstico inicial.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="num">1</div>
+            <h3>Te registras al webinar</h3>
+            <p>Dejas tus datos, tu estado y tu cultivo. La fecha del webinar todavía está por confirmar; te la compartimos cuando quede definida.</p>
+          </article>
+          <article class="step">
+            <div class="num">2</div>
+            <h3>Compartes tu ubicación, si ya la tienes</h3>
+            <p>Puedes subir un KML o GeoJSON, o escribir latitud y longitud. Si todavía no tienes el punto, igual te puedes registrar.</p>
+          </article>
+          <article class="step">
+            <div class="num">3</div>
+            <h3>Recibes el pre-diagnóstico</h3>
+            <p>Validamos coordenadas o polígono a 6 decimales y cruzamos la parcela con capas abiertas de cobertura forestal al 31 de diciembre de 2020.</p>
+          </article>
+        </div>
+
+        <div class="scope-grid">
+          <article class="scope free">
+            <h3>Esto sí es gratis</h3>
+            <ul>
+              <li>El webinar, para entender qué te toca a ti y qué le toca al comprador europeo.</li>
+              <li>La revisión de tu punto GPS o de tu polígono: formato, WGS84 y 6 decimales.</li>
+              <li>El tamizaje inicial de no deforestación con datos abiertos: Sentinel-2, JRC Global Forest Cover 2020 y Global Forest Watch.</li>
+            </ul>
+          </article>
+          <article class="scope paid">
+            <h3>Esto queda fuera del pre-diagnóstico</h3>
+            <ul>
+              <li>El levantamiento en campo, si todavía no hay coordenadas ni polígono.</li>
+              <li>La revisión legal de tenencia y de la producción conforme a la ley del país de origen.</li>
+              <li>La imagen satelital comercial, solo si una parcela sale con alerta y hace falta verla más de cerca.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="note">Las capas base de satélite son públicas y gratuitas. No hace falta pagar miles de dólares solo por un diagnóstico inicial, antes de saber cómo está tu parcela. Eso no quiere decir que todo el cumplimiento sea gratis: el campo, lo legal y una imagen comercial cuando hay alerta son trabajos aparte.</p>
+      </div>
+    </section>
+
+    <section id="webinar" style="padding-top: 8px;">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Webinar piloto · 45 min + 15 min de preguntas</p>
+          <h2>Lo que vamos a ver, sin rodeos</h2>
+          <p>Pensado para productores y cooperativas. Fecha y hora por confirmar.</p>
+        </div>
+        <div class="agenda">
+          <article class="agenda-item">
+            <div class="time">0–8 min</div>
+            <div>
+              <h3>Las fechas reales, y qué le toca a cada quien</h3>
+              <p>30 de diciembre de 2026 y 30 de junio de 2027. El productor y la cooperativa entregan evidencia; la declaración en TRACES NT la presenta el operador europeo.</p>
+            </div>
+          </article>
+          <article class="agenda-item">
+            <div class="time">8–16 min</div>
+            <div>
+              <h3>La regla de las 4 hectáreas</h3>
+              <p>Si la parcela es de 4 hectáreas o menos, la ley permite un punto GPS en WGS84 con al menos 6 decimales. Aun así, el polígono ayuda a revisar mejor la cobertura forestal. Arriba de 4 hectáreas, el polígono es obligatorio.</p>
+            </div>
+          </article>
+          <article class="agenda-item">
+            <div class="time">16–30 min</div>
+            <div>
+              <h3>Demo en vivo con datos abiertos</h3>
+              <p>Un ejemplo de café en Chiapas y uno de cacao en Tabasco. Vamos a ver cómo se lee el corte del 31 de diciembre de 2020 con Sentinel-2, JRC 2020 y Global Forest Watch.</p>
+            </div>
+          </article>
+          <article class="agenda-item">
+            <div class="time">30–38 min</div>
+            <div>
+              <h3>Lo que sí pide trabajo extra</h3>
+              <p>Tenencia de la tierra, levantamiento en campo y parcelas con alerta. Y por qué conviene guardar la evidencia 5 años.</p>
+            </div>
+          </article>
+          <article class="agenda-item">
+            <div class="time">38–45 min</div>
+            <div>
+              <h3>Cómo pedir tu pre-diagnóstico</h3>
+              <p>Paso a paso para registrarte y, si ya lo tienes, subir tu parcela.</p>
+            </div>
+          </article>
+          <article class="agenda-item">
+            <div class="time">45–60 min</div>
+            <div>
+              <h3>Preguntas</h3>
+              <p>De productores, técnicos y cooperativas. Si algo no lo sabemos con certeza, lo decimos y lo revisamos.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 8px;">
+      <div class="wrap">
+        <div class="privacy">
+          <div>
+            <h2>Tus coordenadas siguen siendo tuyas</h2>
+            <p>Las fincas y las cooperativas cuidan mucho sus ubicaciones, y con razón. Por eso lo dejamos por escrito desde el registro.</p>
+          </div>
+          <div class="privacy-box">
+            <p><strong>Aviso de propiedad y privacidad.</strong> Las coordenadas y los polígonos siguen siendo propiedad del productor. No se comparten con terceros sin su consentimiento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="registro">
+      <div class="wrap register">
+        <div>
+          <p class="kicker">Registro</p>
+          <h2>Apúntate al webinar y pide tu pre-diagnóstico</h2>
+          <p class="lead" style="font-size: 17.5px;">Es para café en Chiapas y cacao en Tabasco. Si todavía no tienes el archivo de tu parcela, regístrate igual.</p>
+          <ul class="plain">
+            <li>No pedimos pago.</li>
+            <li>No es una certificación.</li>
+            <li>Tus datos de ubicación no se comparten sin tu permiso.</li>
+          </ul>
+        </div>
+
+        <div>
+          <form id="registro-form" novalidate>
+            <div class="grid-2">
+              <div>
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" autocomplete="name" required>
+              </div>
+              <div>
+                <label for="finca">Finca o cooperativa</label>
+                <input id="finca" name="finca" required>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado" required>
+                  <option value="">Elige</option>
+                  <option>Chiapas</option>
+                  <option>Tabasco</option>
+                </select>
+              </div>
+              <div>
+                <label for="cultivo">Cultivo</label>
+                <select id="cultivo" name="cultivo" required>
+                  <option value="">Elige</option>
+                  <option>Café</option>
+                  <option>Cacao</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="hectareas">Hectáreas aproximadas</label>
+                <input id="hectareas" name="hectareas" inputmode="decimal" placeholder="Ej. 1.5" required>
+              </div>
+              <div>
+                <label for="exporta">¿Exportan hoy a la Unión Europea?</label>
+                <select id="exporta" name="exporta" required>
+                  <option value="">Elige</option>
+                  <option value="Sí">Sí</option>
+                  <option value="En planes">En planes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="whatsapp">WhatsApp</label>
+                <input id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="10 dígitos" required>
+              </div>
+              <div>
+                <label for="correo">Correo</label>
+                <input id="correo" name="correo" type="email" autocomplete="email" required>
+              </div>
+            </div>
+
+            <label for="archivo">Archivo de la parcela <span class="hint">(opcional, KML o GeoJSON)</span></label>
+            <div class="file">
+              <input class="sr" id="archivo" name="archivo" type="file" accept=".kml,.geojson,.json,application/geo+json,application/vnd.google-earth.kml+xml">
+              <label class="file-btn" for="archivo">Elegir archivo</label>
+              <span id="archivo-nombre">Ningún archivo elegido</span>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="lat">Latitud <span class="hint">(opcional)</span></label>
+                <input id="lat" name="lat" inputmode="decimal" placeholder="Ej. 16.000000">
+              </div>
+              <div>
+                <label for="lon">Longitud <span class="hint">(opcional)</span></label>
+                <input id="lon" name="lon" inputmode="decimal" placeholder="Ej. -92.000000">
+              </div>
+            </div>
+            <p class="fine" style="margin-top: 8px;">Los ejemplos de latitud y longitud solo muestran el formato de 6 decimales. No son una parcela real.</p>
+
+            <label class="check" for="privacidad">
+              <input id="privacidad" name="privacidad" type="checkbox" required>
+              <span>Entiendo que mis coordenadas y polígonos siguen siendo propiedad mía, o de mi finca o cooperativa, y que no se comparten con terceros sin mi consentimiento.</span>
+            </label>
+
+            <div class="error" id="form-error" role="alert"></div>
+            <div class="submit-row">
+              <button class="btn btn-green" type="submit">Registrarme y pedir el pre-diagnóstico</button>
+            </div>
+            <p class="fine" style="margin-top: 10px;">Pre-registro: al enviar solo verás una vista previa en esta página. El registro en línea todavía no está conectado, así que tus datos no se envían.</p>
+          </form>
+
+          <div class="confirm" id="confirmacion" tabindex="-1" aria-live="polite">
+            <h3>Vista previa de tu pre-registro</h3>
+            <p id="confirm-lead"></p>
+            <ul class="summary" id="resumen"></ul>
+            <p class="draft-note">Vista previa. No se envió nada y no se guardó en ningún servidor. Cuando conectemos el registro, esta pantalla será la confirmación para el productor.</p>
+            <div class="submit-row">
+              <button class="btn btn-ghost" type="button" id="volver">Corregir datos</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>AgroWatts</strong> · Piloto de preparación EUDR · Café en Chiapas y cacao en Tabasco</p>
+      <p>Pre-diagnóstico gratuito de preparación EUDR con datos abiertos. Indicativo, no es asesoría legal y no es una certificación. Reglamento (UE) 2023/1115, modificado por el Reglamento (UE) 2025/2650.</p>
+      <p>La evidencia conviene conservarla 5 años. Vista previa de pre-registro.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById("registro-form");
+      var errorBox = document.getElementById("form-error");
+      var confirmBox = document.getElementById("confirmacion");
+      var summary = document.getElementById("resumen");
+      var lead = document.getElementById("confirm-lead");
+      var back = document.getElementById("volver");
+
+      function val(id) {
+        return (document.getElementById(id).value || "").trim();
+      }
+
+      function decimals(value) {
+        var parts = String(value).replace(",", ".").split(".");
+        return parts.length > 1 ? parts[1].length : 0;
+      }
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add("show");
+      }
+
+      function addRow(label, value) {
+        var li = document.createElement("li");
+        var span = document.createElement("span");
+        span.textContent = label;
+        var strong = document.createElement("strong");
+        strong.textContent = value || "—";
+        li.appendChild(span);
+        li.appendChild(strong);
+        summary.appendChild(li);
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        errorBox.classList.remove("show");
+
+        var nombre = val("nombre");
+        var finca = val("finca");
+        var estado = val("estado");
+        var cultivo = val("cultivo");
+        var hectareas = val("hectareas").replace(",", ".");
+        var exporta = val("exporta");
+        var whatsapp = val("whatsapp");
+        var correo = val("correo");
+        var lat = val("lat").replace(",", ".");
+        var lon = val("lon").replace(",", ".");
+        var fileInput = document.getElementById("archivo");
+        var fileName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : "";
+        var privacy = document.getElementById("privacidad").checked;
+
+        if (!nombre || !finca || !estado || !cultivo || !hectareas || !exporta || !whatsapp || !correo) {
+          showError("Faltan datos. Revisa nombre, finca o cooperativa, estado, cultivo, hectáreas, exportación, WhatsApp y correo.");
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+          showError("Revisa el correo. Parece que le falta algo.");
+          return;
+        }
+        var digits = whatsapp.replace(/\D/g, "");
+        if (digits.length < 10) {
+          showError("Revisa el WhatsApp. Pon al menos 10 dígitos.");
+          return;
+        }
+        var ha = Number(hectareas);
+        if (!isFinite(ha) || ha <= 0) {
+          showError("Las hectáreas aproximadas tienen que ser un número mayor a cero.");
+          return;
+        }
+        if ((lat && !lon) || (!lat && lon)) {
+          showError("Si pones latitud o longitud, pon las dos.");
+          return;
+        }
+        if (lat || lon) {
+          var latN = Number(lat);
+          var lonN = Number(lon);
+          if (!isFinite(latN) || !isFinite(lonN) || latN < -90 || latN > 90 || lonN < -180 || lonN > 180) {
+            showError("La latitud o la longitud no se ven válidas. Usa grados decimales en WGS84.");
+            return;
+          }
+        }
+        if (fileName && !/\.(kml|geojson|json)$/i.test(fileName)) {
+          showError("El archivo tiene que ser KML o GeoJSON.");
+          return;
+        }
+        if (!privacy) {
+          showError("Para registrarte, marca la casilla de propiedad y privacidad de tus coordenadas.");
+          return;
+        }
+
+        var ubicacion = "No compartió ubicación todavía";
+        if (fileName && (lat || lon)) ubicacion = fileName + " · " + lat + ", " + lon;
+        else if (fileName) ubicacion = fileName;
+        else if (lat && lon) ubicacion = lat + ", " + lon;
+
+        var avisoCoord = "";
+        if (lat && lon && (decimals(lat) < 6 || decimals(lon) < 6)) {
+          avisoCoord = " Ojo: la EUDR pide al menos 6 decimales en el punto GPS. Lo revisamos en el pre-diagnóstico.";
+        }
+
+        summary.innerHTML = "";
+        lead.textContent = "Gracias, " + nombre + ". Así quedaría tu registro al webinar y tu solicitud del pre-diagnóstico gratuito de preparación EUDR con datos abiertos." + avisoCoord;
+        addRow("Nombre", nombre);
+        addRow("Finca o cooperativa", finca);
+        addRow("Estado", estado);
+        addRow("Cultivo", cultivo);
+        addRow("Hectáreas aproximadas", hectareas);
+        addRow("Exportación a la UE", exporta);
+        addRow("WhatsApp", whatsapp);
+        addRow("Correo", correo);
+        addRow("Parcela", ubicacion);
+        addRow("Privacidad", "Aceptó que sus coordenadas y polígonos siguen siendo suyos y no se comparten sin consentimiento.");
+
+        form.classList.add("hide");
+        confirmBox.classList.add("show");
+        confirmBox.focus();
+        confirmBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("archivo").addEventListener("change", function () {
+        var name = this.files && this.files[0] ? this.files[0].name : "Ningún archivo elegido";
+        document.getElementById("archivo-nombre").textContent = name;
+      });
+
+      back.addEventListener("click", function () {
+        confirmBox.classList.remove("show");
+        form.classList.remove("hide");
+        document.getElementById("registro").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    })();
+  </script>
+</body>
+</html>
