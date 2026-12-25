@@ -1,0 +1,26 @@
+name: publish-preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build site
+        run: |
+          mkdir -p out
+          cp index.html out/
+          touch out/.nojekyll
+          base64 -d b64/agrowatts-logo.jpg.b64 > out/agrowatts-logo.jpg
+      - name: Publish to gh-pages
+        run: |
+          cd out
+          git init -b gh-pages
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -m "Publish preview"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
